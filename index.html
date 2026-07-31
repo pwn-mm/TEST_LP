@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日常の栞 | 買わなくていい、毎日通える読書カフェ</title>
+    <style>
+      /* RESET & BASE STYLES */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, sans-serif;
+        color: #332d29;
+        background-color: #faf8f5;
+        line-height: 1.7;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* COLOR PALETTE */
+      :root {
+        --primary: #4a3b32; /* Deep Coffee Brown */
+        --secondary: #8c735d; /* Warm Muted Brown */
+        --accent: #d97736; /* Warm Amber Accent */
+        --bg-light: #f4eee8; /* Soft Cream Background */
+        --white: #ffffff;
+      }
+
+      /* HEADER */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 2rem;
+        background-color: var(--white);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+      }
+      .btn-small {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 0.5rem 1.2rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: opacity 0.2s;
+      }
+      .btn-small:hover {
+        opacity: 0.9;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        text-align: center;
+        padding: 4rem 1.5rem 3rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .hero-badge {
+        display: inline-block;
+        background-color: var(--bg-light);
+        color: var(--secondary);
+        padding: 0.3rem 1rem;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+        line-height: 1.4;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+      }
+      .hero p {
+        font-size: 1.05rem;
+        color: #665e57;
+        margin-bottom: 2rem;
+      }
+
+      /* CONCEPT / FEATURES SECTION */
+      .features {
+        background-color: var(--white);
+        padding: 4rem 1.5rem;
+      }
+      .section-title {
+        text-align: center;
+        font-size: 1.6rem;
+        color: var(--primary);
+        margin-bottom: 3rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .card {
+        background-color: var(--bg-light);
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .card-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .card h3 {
+        font-size: 1.2rem;
+        color: var(--primary);
+        margin-bottom: 0.8rem;
+      }
+      .card p {
+        font-size: 0.95rem;
+        color: #554e48;
+      }
+
+      /* COMPARISON TABLE */
+      .comparison {
+        padding: 4rem 1.5rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .table-wrapper {
+        overflow-x: auto;
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 1rem 1.2rem;
+        border-bottom: 1px solid #f0eae1;
+        font-size: 0.95rem;
+      }
+      th {
+        background-color: var(--bg-light);
+        color: var(--primary);
+      }
+      .highlight-col {
+        background-color: #fdf8f3;
+        font-weight: bold;
+        color: var(--accent);
+      }
+
+      /* INTERACTIVE COFFEE CALCULATOR */
+      .interactive-sec {
+        background-color: var(--bg-light);
+        padding: 4rem 1.5rem;
+        text-align: center;
+      }
+      .calc-box {
+        background-color: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        max-width: 500px;
+        margin: 0 auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+      .calc-box label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .calc-box input[type='range'] {
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      .calc-result {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-top: 1rem;
+      }
+
+      /* FOOTER / CTA */
+      .cta-section {
+        text-align: center;
+        padding: 4rem 1.5rem;
+        background-color: var(--primary);
+        color: var(--white);
+      }
+      .cta-section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+      .cta-section p {
+        margin-bottom: 2rem;
+        color: #d1c5b8;
+      }
+      .btn-large {
+        background-color: var(--accent);
+        color: var(--white);
+        padding: 0.8rem 2.5rem;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 1rem;
+        display: inline-block;
+        cursor: pointer;
+        border: none;
+      }
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 0.8rem;
+        color: #888;
+        background-color: #2b221d;
+        color: #9c8e83;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="logo">日常の栞 - Shiori Coffee</div>
+      <a href="#access" class="btn-small">店舗情報</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <span class="hero-badge">新しいサードプレイスの提案</span>
+      <h1>買わなくていい安心感と、<br />毎日寄れる手頃なコーヒーを。</h1>
+      <p>
+        高額な入場料も、本を買わなきゃいけない気まずさもありません。<br />
+        ワンコインのコーヒー1杯で、いつでも自由に本と静かに向き合える場所。
+      </p>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+      <h2 class="section-title">「日常の栞」が選ばれる3つの理由</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>「買わなくていい」閲覧専用本棚</h3>
+          <p>
+            店内の本はすべて閲覧専用。新刊書店のような「汚したら買い取らなきゃ」というストレスなく、自由に何冊でも座席で楽しめます。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">☕</div>
+          <h3>手頃で美味しい、毎日のコーヒー</h3>
+          <p>
+            入場料や高額なセットメニューはありません。ブレンドコーヒー1杯（450円〜）から、いつでも気軽にお立ち寄りいただけます。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎧</div>
+          <h3>1人客のための静かな空間</h3>
+          <p>
+            一人で内向きにゆっくり過ごしたい方のための全席シングル仕様。周りの目を気にせず、自分の世界に没頭できる環境を整えています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="comparison">
+      <h2 class="section-title">既存のブックカフェとの違い</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>一般的な都心型ブックカフェ</th>
+              <th class="highlight-col">日常の栞（当店）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>料金体系</strong></td>
+              <td>入場料（1,600円〜） or 高額セット</td>
+              <td class="highlight-col">ドリンク代のみ（450円〜）</td>
+            </tr>
+            <tr>
+              <td><strong>本への意識</strong></td>
+              <td>「購入前提」立ち読みの罪悪感</td>
+              <td class="highlight-col">「閲覧前提」気兼ねなく読める</td>
+            </tr>
+            <tr>
+              <td><strong>利用シーン</strong></td>
+              <td>休日の「特別な体験」</td>
+              <td class="highlight-col">平日の「毎日のサードプレイス」</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SECTION (Simple JS Simulator) -->
+    <section class="interactive-sec">
+      <div class="calc-box">
+        <h3>月額コスト シミュレーター</h3>
+        <p style="font-size: 0.85rem; color: #666; margin-bottom: 1.5rem">
+          一般的な有料ブックカフェ（入場料2,000円）と比べた場合の節約額を計算します。
+        </p>
+
+        <label for="visits"
+          >月に何回本を読みに行きますか？:
+          <span id="visit-count">4</span> 回</label
+        >
+        <input type="range" id="visits" min="1" max="15" value="4" />
+
+        <div class="calc-result">
+          毎月の節約額目安:
+          <span id="savings" style="color: var(--accent)">6,200</span> 円
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / FOOTER -->
+    <section class="cta-section" id="access">
+      <h2>今日のご帰宅途中に、一歩寄り道してみませんか？</h2>
+      <p>静かな本棚と、温かいコーヒーをご用意してお待ちしております。</p>
+      <button
+        class="btn-large"
+        onclick="alert('ご来店をお待ちしております！（これはサンプルです）')"
+      >
+        近くの店舗を探す
+      </button>
+    </section>
+
+    <footer>
+      <p>
+        &copy; 2026 日常の栞 - Shiori Coffee & Books. Design Thinking Project.
+      </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      const visitInput = document.getElementById('visits');
+      const visitCountDisplay = document.getElementById('visit-count');
+      const savingsDisplay = document.getElementById('savings');
+
+      function calculateSavings() {
+        const visits = parseInt(visitInput.value, 10);
+        visitCountDisplay.textContent = visits;
+
+        // Other cafes: ~2,000 yen per visit (entry fee or expensive set)
+        // Everyday cafe: ~450 yen per visit (just 1 drink)
+        const otherCost = visits * 2000;
+        const everydayCost = visits * 450;
+        const savings = otherCost - everydayCost;
+
+        savingsDisplay.textContent = savings.toLocaleString();
+      }
+
+      visitInput.addEventListener('input', calculateSavings);
+    </script>
+  </body>
+</html>
